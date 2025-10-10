@@ -425,6 +425,8 @@ class myTobii(object):
         self.mouse = event.Mouse(win=win_temp)
         self.mouse.setVisible(0)
 
+        self.val_auto = self.settings.VAL_AUTO
+
         # Used to keep track on monocular calibrations
         self.calibration_number = calibration_number
 
@@ -484,6 +486,10 @@ class myTobii(object):
                 calibration_started = True
             elif 'val' in action:
                 action = self._run_validation()
+            elif 'auto_accept' in action:
+                action = self._message_auto_accept_calibration()
+            elif 'auto_retry' in action:
+                action = self._message_auto_retry_calibration()
             elif 'res' in action:
                 action = self._show_validation_screen()
             elif 'done'in action:
@@ -1238,12 +1244,108 @@ RMS_R: {:.2f}, LOSS_L: {:.1f}, LOSS_R: {:.1f}, SD_L: {:.2f}, SD_R: {:.2f}' \
 
 
         self._generate_validation_image(target_pos[:, 2:], gaze_pos[:, :-2])
-        action = 'res' # Show validation results
+
+        if len(self.val_auto) > 0 :
+            max_val = self.val_auto.pop(0)
+            if (data_quality_values[0] < max_val[0] and data_quality_values[1] < max_val[0] 
+                    and data_quality_values[2] < max_val[1] and data_quality_values[3] < max_val[1] 
+                    and data_quality_values[4] < max_val[2] and data_quality_values[5] < max_val[2]) :
+                action = 'auto_accept' # Auto validate
+            elif len(self.val_auto) > 0:
+                action = 'auto_retry' # Auto retry
+            else :
+                action = 'res' # Show validation results
+        else :
+            action = 'res' # Show validation results
 
         # Stop recording of eye images
         if self.settings.RECORD_EYE_IMAGES_DURING_CALIBRATION or self.win_operator:
             if self.buffer.has_stream('eye_image') and self.buffer.is_recording('eye_image'):
                 self.buffer.stop('eye_image')
+
+        return action
+
+   #%%
+    def _message_auto_accept_calibration(self):
+        ''' Display a message for automatic accepted calibration
+        '''
+
+        if self.settings.DEBUG:
+            print('start_message_auto_accept_calibration')
+
+        # core.wait(0.5)
+
+        action = 'done'
+
+        t0 = self.clock.getTime()
+        while self.clock.getTime() < 5 : # display for 5 secondes
+
+            # Get keys
+            k = event.getKeys()
+
+            # Draw instruction
+            self.instruction_text.pos = (0, 0)
+            self.instruction_text.text = 'Calibration Done'
+            self.instruction_text.draw()
+
+            if 'escape' in k:
+                action = 'quit'
+                break
+
+            # Update the screen
+            self.win.flip()
+            if self.win_operator:
+                self.win_temp.flip()
+
+        # Clear the screen
+        self.win.flip()
+        if self.win_operator:
+            self.win_temp.flip()
+
+        if self.settings.DEBUG:
+            print('stop_message_auto_accept_calibration')
+
+        return action
+
+   #%%
+    def _message_auto_retry_calibration(self):
+        ''' Display a message for automatic calibration retry
+        '''
+
+        if self.settings.DEBUG:
+            print('start_message_auto_retry_calibration')
+
+        # core.wait(0.5)
+
+        action = 'cal'
+
+        t0 = self.clock.getTime()
+        while self.clock.getTime() < 5 : # display for 5 secondes
+
+            # Get keys
+            k = event.getKeys()
+
+            # Draw instruction
+            self.instruction_text.pos = (0, 0)
+            self.instruction_text.text = 'Calibration will restart'
+            self.instruction_text.draw()
+
+            if 'escape' in k:
+                action = 'quit'
+                break
+
+            # Update the screen
+            self.win.flip()
+            if self.win_operator:
+                self.win_temp.flip()
+
+        # Clear the screen
+        self.win.flip()
+        if self.win_operator:
+            self.win_temp.flip()
+
+        if self.settings.DEBUG:
+            print('stop_message_auto_retry_calibration')
 
         return action
 
