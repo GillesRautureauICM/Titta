@@ -125,6 +125,8 @@ class Settings(object):
                                     # [[0.6, 0.2, 1],
                                     # [0.75, 0.3, 2],
                                     # [0.85, 0.4, 3]]
+        
+        self.VAL_AUTO_MES_DUR = 5      # Message duration for auto validation (Accepted or retry)
 
         self.VAL_POS_TOBII = np.array([[0.2, 0.5], [0.5, 0.8], [0.8, 0.5], [0.5, 0.2]])
 

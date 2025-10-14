@@ -1278,7 +1278,7 @@ RMS_R: {:.2f}, LOSS_L: {:.1f}, LOSS_R: {:.1f}, SD_L: {:.2f}, SD_R: {:.2f}' \
         action = 'done'
 
         t0 = self.clock.getTime()
-        while self.clock.getTime() < 5 : # display for 5 secondes
+        while self.clock.getTime() < self.settings.VAL_AUTO_MES_DUR : # display for VAL_AUTO_MES_DUR secondes
 
             # Get keys
             k = event.getKeys()
@@ -1320,7 +1320,7 @@ RMS_R: {:.2f}, LOSS_L: {:.1f}, LOSS_R: {:.1f}, SD_L: {:.2f}, SD_R: {:.2f}' \
         action = 'cal'
 
         t0 = self.clock.getTime()
-        while self.clock.getTime() < 5 : # display for 5 secondes
+        while self.clock.getTime() < self.settings.VAL_AUTO_MES_DUR : # display for VAL_AUTU_MES_DUR secondes
 
             # Get keys
             k = event.getKeys()
