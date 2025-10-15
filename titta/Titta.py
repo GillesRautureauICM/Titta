@@ -169,6 +169,8 @@ class Texts(object):
         self.VALIDATION_HEADER_LEFT_EYE = 'Left eye'
         self.VALIDATION_HEADER_RIGHT_EYE = 'Right eye'
         self.VALIDATION_WAIT_OPERATOR = 'Please wait...'
+        self.VALIDATION_AUTO_DONE = 'Calibration Done'
+        self.VALIDATION_AUTO_RETRY = 'Calibration will restart'
 
 class Graphics(object):
 

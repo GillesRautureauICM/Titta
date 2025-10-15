@@ -1285,7 +1285,7 @@ RMS_R: {:.2f}, LOSS_L: {:.1f}, LOSS_R: {:.1f}, SD_L: {:.2f}, SD_R: {:.2f}' \
 
             # Draw instruction
             self.instruction_text.pos = (0, 0)
-            self.instruction_text.text = 'Calibration Done'
+            self.instruction_text.text = self.settings.texts.VALIDATION_AUTO_DONE
             self.instruction_text.draw()
 
             if 'escape' in k:
@@ -1327,7 +1327,7 @@ RMS_R: {:.2f}, LOSS_L: {:.1f}, LOSS_R: {:.1f}, SD_L: {:.2f}, SD_R: {:.2f}' \
 
             # Draw instruction
             self.instruction_text.pos = (0, 0)
-            self.instruction_text.text = 'Calibration will restart'
+            self.instruction_text.text = self.settings.texts.VALIDATION_AUTO_RETRY
             self.instruction_text.draw()
 
             if 'escape' in k:
