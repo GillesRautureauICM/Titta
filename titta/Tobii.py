@@ -672,7 +672,7 @@ class myTobii(object):
 
             # Draw instruction
             self.instruction_text.pos = (0, 0.8)
-            self.instruction_text.text = 'Position yourself such that the two circles overlap.'
+            self.instruction_text.text = self.settings.texts.HEAD_POSITION_INSTRUCTION
             self.instruction_text.draw()
 
             # Get and draw distance information
@@ -688,9 +688,9 @@ class myTobii(object):
                     self.instruction_text_op.pos = (0, 0.9)
 
                     if len(self.settings.HEAD_BOX_CENTER) == 0:
-                        self.instruction_text_op.text = f'Distance: {int(np.nanmean([l_pos[2], r_pos[2]])/10.0)} cm'
+                        self.instruction_text_op.text = f'{self.settings.texts.HEAD_DISTANCE}: {int(np.nanmean([l_pos[2], r_pos[2]])/10.0)} cm'
                     else:
-                        self.instruction_text_op.text = f'Cyclopean eye position (x, y, z):, \
+                        self.instruction_text_op.text = f'{self.settings.text.HEAD_CYCLOPEAN}:, \
 {int(np.nanmean([l_pos[0], r_pos[0]])/10.0)}, \
 {int(np.nanmean([l_pos[1], r_pos[1]])/10.0)}, \
 {int(np.nanmean([l_pos[2], r_pos[2]])/10.0)} cm'
@@ -934,7 +934,7 @@ class myTobii(object):
             action = 'val'
             cal_data = self._generate_calibration_image(res)
         else:
-            self.instruction_text.text = 'Calibration unsuccessful.'
+            self.instruction_text.text = self.settings.texts.CALIBRATION_UNSUCCESSFUL
             self.instruction_text.draw()
             self.win.flip()
             core.wait(1)
@@ -1409,8 +1409,10 @@ RMS_R: {:.2f}, LOSS_L: {:.1f}, LOSS_R: {:.1f}, SD_L: {:.2f}, SD_R: {:.2f}' \
                                         # not calibration results
 
         # information about data quality header
-        header = ['Quality', 'Left eye', 'Right eye', 'Left eye', 'Right eye',
-                   'Left eye', 'Right eye']
+        header = [self.settings.texts.VALIDATION_HEADER_QUALITY,
+                  self.settings.texts.VALIDATION_HEADER_LEFT_EYE, self.settings.texts.VALIDATION_HEADER_RIGHT_EYE,
+                  self.settings.texts.VALIDATION_HEADER_LEFT_EYE, self.settings.texts.VALIDATION_HEADER_RIGHT_EYE,
+                  self.settings.texts.VALIDATION_HEADER_LEFT_EYE, self.settings.texts.VALIDATION_HEADER_RIGHT_EYE]
         header_colors = [self.settings.graphics.TEXT_COLOR,
                          'red', 'blue', 'red', 'blue', 'red', 'blue']
         x_pos= np.linspace(-0.35, 0.35, num = 7)
@@ -1467,7 +1469,9 @@ RMS_R: {:.2f}, LOSS_L: {:.1f}, LOSS_R: {:.1f}, SD_L: {:.2f}, SD_R: {:.2f}' \
             y_pos -= 0.06
 
         # Prepare main header
-        header_main_text = ['Accuracy (deg)', 'Precision (deg)', 'Data loss (%)']
+        header_main_text = [self.settings.texts.VALIDATION_MAIN_HEADER_ACCURACY,
+                            self.settings.texts.VALIDATION_MAIN_HEADER_PRECISION,
+                            self.settings.texts.VALIDATION_MAIN_HEADER_DATA_LOSS]
         self.instruction_text.setColor([1, 1, 1], colorSpace='rgb')
         y_pos_main = y_pos_res + 0.13
         x_pos_main = np.linspace(-0.17, 0.30, num = 3)
@@ -1503,7 +1507,7 @@ RMS_R: {:.2f}, LOSS_L: {:.1f}, LOSS_R: {:.1f}, SD_L: {:.2f}, SD_R: {:.2f}' \
         # If there's an operator screen, just show a message 'please wait...'
         # on the participant screen
         if self.win_operator:
-            self.instruction_text.text = 'Please wait...'
+            self.instruction_text.text = self.settings.texts.VALIDATION_WAIT_OPERATOR
 
         while not selection_done:
 
@@ -1625,7 +1629,7 @@ RMS_R: {:.2f}, LOSS_L: {:.1f}, LOSS_R: {:.1f}, SD_L: {:.2f}, SD_R: {:.2f}' \
                         fname = 'calibration_image' + str(self.selected_calibration)+'.png'
                         fname = self._add_to_name(fname)
                         self.accuracy_image.image = fname
-                        self.calibration_image_text.text = 'Show validation (s)'
+                        self.calibration_image_text.text = self.settings.graphics.VAL_IMAGE_BUTTON_TEXT
 
                     cal_image_button_pressed = True
 

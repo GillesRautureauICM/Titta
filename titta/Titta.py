@@ -79,6 +79,8 @@ class Settings(object):
 
         self.graphics = Graphics()
 
+        self.texts= Texts()
+
         self.DEBUG = False
 
         self.DATA_STORAGE_PATH = ''         # e.g., 'c:\my_exp'
@@ -138,6 +140,25 @@ class Settings(object):
         # corr = 0.5 - (scaling * 0.5)
         # self.CAL_POS_TOBII = CAL_POS_TOBII * scaling + corr
         # self.VAL_POS_TOBII = VAL_POS_TOBII * scaling + corr
+
+
+class Texts(object):
+
+    def __init__(self):
+        ''' Default settings for texts
+        '''
+        
+        self.HEAD_POSITION_INSTRUCTION = 'Position yourself such that the two circles overlap.'
+        self.HEAD_DISTANCE = 'Distance'
+        self.HEAD_CYCLOPEAN = 'Cyclopean eye position (x, y, z)'
+        self.CALIBRATION_UNSUCCESSFUL = 'Calibration unsuccessful.'
+        self.VALIDATION_MAIN_HEADER_ACCURACY = 'Accuracy (deg)'
+        self.VALIDATION_MAIN_HEADER_PRECISION = 'Precision (deg)'
+        self.VALIDATION_MAIN_HEADER_DATA_LOSS = 'Data loss (%)'
+        self.VALIDATION_HEADER_QUALITY = 'Quality'
+        self.VALIDATION_HEADER_LEFT_EYE = 'Left eye'
+        self.VALIDATION_HEADER_RIGHT_EYE = 'Right eye'
+        self.VALIDATION_WAIT_OPERATOR = 'Please wait...'
 
 class Graphics(object):
 
@@ -229,6 +250,7 @@ class Graphics(object):
         self.HEIGHT_CAL_IMAGE_BUTTON = 0.08
         self.CAL_IMAGE_BUTTON = 's'
         self.CAL_IMAGE_BUTTON_TEXT = 'Show calibration (s)'
+        self.VAL_IMAGE_BUTTON_TEXT = 'Show validation (s)'
 
         self.SETUP_DOT_OUTER_DIAMETER = 0.03 # Height unit
         self.SETUP_DOT_INNER_DIAMETER = 0.005
