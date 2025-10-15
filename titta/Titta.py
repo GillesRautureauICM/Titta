@@ -120,6 +120,16 @@ class Settings(object):
                            [.1,.9], [.5,.9], [.9,.9]])
 
 
+        self.VAL_AUTO = []          # List of [3 thresholds (Accuracy (deg), Precision (deg), Data loss(%))] to validate automatically
+                                    # If error(s) exceed first values, a new calibration/valition is runned
+                                    # and next validation use the next values.
+                                    # e.g.
+                                    # [[0.6, 0.2, 1],
+                                    # [0.75, 0.3, 2],
+                                    # [0.85, 0.4, 3]]
+        
+        self.VAL_AUTO_MES_DUR = 5      # Message duration for auto validation (Accepted or retry)
+
         self.VAL_POS_TOBII = np.array([[0.2, 0.5], [0.5, 0.8], [0.8, 0.5], [0.5, 0.2]])
 
         # CAL_POS_TOBII = np.array([[0.5, 0.5], [0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0],
